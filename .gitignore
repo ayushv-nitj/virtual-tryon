@@ -240,3 +240,6 @@ results/
 # OS files
 .DS_Store
 Thumbs.db
+
+weights/*.pth
+weights/pose/
