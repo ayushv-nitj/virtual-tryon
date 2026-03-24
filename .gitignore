@@ -205,3 +205,38 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Add these lines to your .gitignore file
+# (open it in VS Code or any text editor)
+
+# Datasets — too large for Git
+data/VITON/
+data/raw/
+
+# Model weights — too large for Git
+weights/
+*.pth
+*.pt
+*.onnx
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Conda environment
+.conda/
+
+# Results and outputs
+results/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
