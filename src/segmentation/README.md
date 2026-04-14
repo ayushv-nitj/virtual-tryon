@@ -14,42 +14,45 @@ Labels every pixel of a person image into 6 classes using a U-Net trained from s
 
 ---
 
-## Step 1 — Download VITON dataset from Kaggle
+## Step 1 — Download VITON-HD from Kaggle
 
-Go to: https://www.kaggle.com/datasets/rkuo2000/viton
+Go to: https://www.kaggle.com/datasets/marquis03/high-resolution-viton-zalando-dataset
 
 Download and extract so your folder looks like:
 ```
-data/VITON/
+data/VITON-HD/
   train/
-    image/          ← person photos (256×192 JPGs)
-    image-parse/    ← segmentation maps (PNG, values 0-17)
+    image/            ← person photos (1024×768)
+    image-parse-v3/   ← segmentation maps (PNG, values 0-19)
     cloth/
     cloth-mask/
+    agnostic-v3.2/
+    openpose-img/
+    openpose-json/
   test/
     (same structure)
 ```
 
 ---
 
-## Step 2 — Prepare dataset (remap 18 → 6 classes)
+## Step 2 — Prepare dataset (remap 20 → 6 classes, resize to 256×192)
 
 ```bash
 conda activate tryon
 
-# Full dataset
-python src/segmentation/prepare_dataset.py
+# Full VITON-HD dataset
+python src/segmentation/prepare_dataset.py --dataset vitonhd
 
 # Quick test run (500 images only)
-python src/segmentation/prepare_dataset.py --max 500
+python src/segmentation/prepare_dataset.py --dataset vitonhd --max 500
 ```
 
 This creates:
 ```
-data/VITON/train/images/   ← ready images
-data/VITON/train/masks/    ← remapped 6-class masks
-data/VITON/val/images/
-data/VITON/val/masks/
+data/train/images/   ← resized to 256×192
+data/train/masks/    ← remapped 6-class masks
+data/val/images/
+data/val/masks/
 ```
 
 ---
@@ -59,7 +62,7 @@ data/VITON/val/masks/
 ```bash
 # Full training (recommended: GPU)
 python src/segmentation/train.py \
-    --data data/VITON/train \
+    --data data/train \
     --epochs 50 \
     --batch_size 8 \
     --lr 0.001 \
@@ -67,7 +70,7 @@ python src/segmentation/train.py \
 
 # Quick sanity run (CPU, small batch)
 python src/segmentation/train.py \
-    --data data/VITON/train \
+    --data data/train \
     --epochs 5 \
     --batch_size 2 \
     --save weights/segmentation/unet_test.pth
@@ -108,25 +111,27 @@ result['full_seg']    # (256,192) uint8 values 0-5
 
 ---
 
-## VITON class remapping reference
+## VITON-HD class remapping reference (20 → 6)
 
-| VITON class | VITON label  | → Our class   |
-|-------------|--------------|---------------|
-| 0           | background   | 0 background  |
-| 1           | hat          | 1 skin        |
-| 2           | hair         | 2 hair        |
-| 3           | sunglasses   | 1 skin        |
-| 4           | upper-cloth  | 3 upper_cloth |
-| 5           | skirt        | 4 lower_cloth |
-| 6           | pants        | 4 lower_cloth |
-| 7           | dress        | 3 upper_cloth |
-| 8           | belt         | 4 lower_cloth |
-| 9           | left shoe    | 5 shoes       |
-| 10          | right shoe   | 5 shoes       |
-| 11          | face         | 1 skin        |
-| 12          | left leg     | 1 skin        |
-| 13          | right leg    | 1 skin        |
-| 14          | left arm     | 1 skin        |
-| 15          | right arm    | 1 skin        |
-| 16          | bag          | 0 background  |
-| 17          | scarf        | 3 upper_cloth |
+| VITON-HD class | Label        | → Our class   |
+|----------------|--------------|---------------|
+| 0              | background   | 0 background  |
+| 1              | hat          | 1 skin        |
+| 2              | hair         | 2 hair        |
+| 3              | sunglasses   | 1 skin        |
+| 4              | upper-cloth  | 3 upper_cloth |
+| 5              | skirt        | 4 lower_cloth |
+| 6              | pants        | 4 lower_cloth |
+| 7              | dress        | 3 upper_cloth |
+| 8              | belt         | 4 lower_cloth |
+| 9              | left shoe    | 5 shoes       |
+| 10             | right shoe   | 5 shoes       |
+| 11             | face         | 1 skin        |
+| 12             | left leg     | 1 skin        |
+| 13             | right leg    | 1 skin        |
+| 14             | left arm     | 1 skin        |
+| 15             | right arm    | 1 skin        |
+| 16             | bag          | 0 background  |
+| 17             | scarf        | 3 upper_cloth |
+| 18             | neck         | 1 skin        |
+| 19             | hands        | 1 skin        |
