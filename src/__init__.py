@@ -1,7 +1,1 @@
-from setuptools import setup, find_packages
-
-setup(
-    name='virtual-tryon',
-    version='0.1.0',
-    packages=find_packages(),
-)
+# Virtual Try-On — src package
