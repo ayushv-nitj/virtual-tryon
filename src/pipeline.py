@@ -64,7 +64,12 @@ class TryOnPipeline:
 
 
 if __name__ == "__main__":
-    pipeline = TryOnPipeline(config={})
+    config = {
+        'seg_weights': 'weights/segmentation/unet.pth',
+        'warp_weights': None,
+        'synth_weights': None,
+    }
+    pipeline = TryOnPipeline(config=config)
     result = pipeline.run(
         person_img_path="data/samples/persons/test_image1.jpg",
         garment_img_path="data/samples/garments/000010_1.jpg"
