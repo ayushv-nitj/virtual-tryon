@@ -1,0 +1,11 @@
+# Frontend Requirements for Virtual Try-On AI
+streamlit>=1.28.0
+pillow>=9.0.0
+opencv-python>=4.5.0
+numpy>=1.21.0
+torch>=1.12.0
+torchvision>=0.13.0
+
+# Optional for enhanced UI
+plotly>=5.0.0
+streamlit-option-menu>=0.3.0
