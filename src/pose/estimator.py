@@ -18,7 +18,7 @@ class PoseEstimator:
 
     def predict(self, image: np.ndarray) -> dict:
         """Input: (256,192,3) RGB uint8. Output: dict with keypoints + pose_map."""
-        # Input is already RGB per interface contract — MediaPipe expects RGB
+        # Input is already RGB per interface contract - MediaPipe expects RGB
         results = self.pose.process(image)
         keypoints = self._extract_keypoints(results, image.shape)
         pose_map  = self._draw_skeleton(image.copy(), keypoints)
