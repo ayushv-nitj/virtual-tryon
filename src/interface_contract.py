@@ -8,10 +8,11 @@ import numpy as np
 # ============================================================
 
 # IMAGE STANDARD (applies to everyone)
-# All images: H=256, W=192, RGB, dtype=np.uint8, values 0-255
+# Updated to 512×384 for balance of quality and memory efficiency
+# 4x better than original 256×192, fits in GPU memory
 
-IMAGE_H = 256
-IMAGE_W = 192
+IMAGE_H = 384   # 512×384 resolution
+IMAGE_W = 512   # Good balance of quality/memory
 
 # ── Person 1 (Ishaan) — Pose Estimator ──────────────────────
 # Input:  person_image → np.ndarray (256, 192, 3) RGB
