@@ -6,14 +6,6 @@ from src.segmentation.segment import Segmenter
 from src.warping.warp import GarmentWarper
 from src.synthesis.synthesize import Synthesizer
 
-# Try to import CatVTON integration
-try:
-    from src.catvton_integration import CatVTONSynthesizer, CatVTONWarper
-    CATVTON_AVAILABLE = True
-except ImportError:
-    CATVTON_AVAILABLE = False
-    print("[Pipeline] CatVTON integration not available")
-
 # ============================================================
 # VIRTUAL TRY-ON — MAIN PIPELINE
 # Owner: Ayush (Team Lead)
@@ -38,31 +30,19 @@ def save_image(image: np.ndarray, path: str):
 class TryOnPipeline:
     def __init__(self, config: dict):
         """
-        config keys (all optional — pass None to use stub/no weights):
-            'pose_weights', 'seg_weights', 'warp_weights', 'synth_weights'
-            
-        Special values:
-            'synth_weights': 'catvton' - Use CatVTON for synthesis
-            'warp_weights': 'catvton' - Use CatVTON for warping
+        Initialize the virtual try-on pipeline.
+        
+        Args:
+            config (dict): Configuration dictionary with keys:
+                - 'pose_weights': Path to pose model weights (optional, MediaPipe doesn't need weights)
+                - 'seg_weights': Path to segmentation model weights
+                - 'warp_weights': Path to warping model weights
+                - 'synth_weights': Path to synthesis model weights
         """
         self.pose  = PoseEstimator()
         self.seg   = Segmenter(config.get('seg_weights'))
-        
-        # Warping: Use CatVTON if specified
-        warp_weights = config.get('warp_weights')
-        if warp_weights == 'catvton' and CATVTON_AVAILABLE:
-            self.warp = CatVTONWarper()
-            print("[Pipeline] Using CatVTON for warping")
-        else:
-            self.warp = GarmentWarper(warp_weights)
-        
-        # Synthesis: Use CatVTON if specified
-        synth_weights = config.get('synth_weights')
-        if synth_weights == 'catvton' and CATVTON_AVAILABLE:
-            self.synth = CatVTONSynthesizer()
-            print("[Pipeline] Using CatVTON for synthesis")
-        else:
-            self.synth = Synthesizer(synth_weights)
+        self.warp  = GarmentWarper(config.get('warp_weights'))
+        self.synth = Synthesizer(config.get('synth_weights'))
         
         print("Pipeline initialised. All modules connected.")
 

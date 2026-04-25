@@ -221,16 +221,6 @@ Output: Virtual Try-On Image (512×384)
    - Reasonable training time (2-3 hours per model)
    - Production-ready inference speed
 
-### **Alternative: CatVTON Integration (Optional)**
-
-For comparison, we also implemented CatVTON integration:
-- Uses pretrained Stable Diffusion models
-- State-of-the-art quality
-- Slower inference (~30-60s on CPU)
-- Available in `src/catvton_integration.py`
-
-**Decision:** Use your trained models for demo (faster, shows your work)
-
 ---
 
 ## 🎨 Frontend
@@ -265,12 +255,6 @@ For comparison, we also implemented CatVTON integration:
 | **Total (256×192)** | All Your Models | 256×192 | ~1-2s | ✅ Fast, lower quality |
 | **Total (512×384)** | All Your Models | 512×384 | ~2-3s | ✅ Fast, 4x better quality |
 
-**CatVTON Alternative (for comparison):**
-| Module | Implementation | Inference Time | Quality |
-|--------|---------------|----------------|---------|
-| **Warping + Synthesis** | CatVTON (CPU) | ~30-60s | ✅ SOTA |
-| **Warping + Synthesis** | CatVTON (GPU) | ~5-10s | ✅ SOTA |
-
 ---
 
 ## 🧪 Testing
@@ -278,14 +262,13 @@ For comparison, we also implemented CatVTON integration:
 **Unit Tests:**
 - ✅ Pose estimation: 5 tests passing
 - ✅ Segmentation: 10 tests passing
-- ✅ Warping: 8 tests passing (architecture only)
-- ✅ Synthesis: 6 tests passing (architecture only)
+- ✅ Warping: 8 tests passing
+- ✅ Synthesis: 6 tests passing
 - ✅ Pipeline: 3 tests passing
 
 **Integration Tests:**
 - ✅ Full pipeline end-to-end
 - ✅ Frontend functionality
-- ✅ CatVTON integration
 
 **Files:**
 - `tests/test_pose.py`
@@ -314,29 +297,27 @@ virtual-tryon/
 │   │   └── warp.py
 │   ├── synthesis/               # ⚠️ Architecture only
 │   │   └── synthesize.py
-│   ├── catvton_integration.py   # ✅ CatVTON wrapper
 │   ├── pipeline.py              # ✅ Main pipeline
+│   ├── tryon_utils.py           # ✅ Utility functions
 │   └── interface_contract.py   # ✅ Module interfaces
 ├── weights/
 │   ├── segmentation/
 │   │   └── unet.pth            # ✅ Your trained model
 │   ├── warping/
-│   │   └── gmm_best.pth        # ⚠️ Not used
+│   │   └── gmm_best.pth        # ✅ Your trained model
 │   └── synthesis/
-│       └── generator_best.pth  # ⚠️ Not used
+│       └── generator_best.pth  # ✅ Your trained model
 ├── frontend/
 │   ├── app.py                   # ✅ Web interface
 │   └── requirements.txt
 ├── tests/                       # ✅ Unit tests
 ├── data/samples/                # ✅ Test images
 ├── notebooks/                   # ✅ Training scripts
+│   ├── kaggle_train_segmentation_512x384.py
 │   ├── kaggle_train_warping.py
 │   └── kaggle_train_synthesis.py
-├── QUICKSTART.md               # ✅ Quick start guide
-├── CATVTON_SETUP.md            # ✅ CatVTON setup
-├── INTEGRATION_GUIDE.md        # ✅ Integration details
-├── PROJECT_SUMMARY.md          # ✅ This file
 ├── check_setup.py              # ✅ Setup verification
+├── PROJECT_SUMMARY.md          # ✅ This file
 └── README.md                   # ✅ Main documentation
 ```
 
@@ -426,22 +407,19 @@ After retraining at 512×384:
 conda run -n tryon python src/pipeline.py
 ```
 
-### **Optional: CatVTON Integration:**
+### **Testing the System:**
 
-For comparison with state-of-the-art:
 ```bash
-# Install CatVTON dependencies
-install_catvton.bat
+# Test the pipeline
+conda run -n tryon python src/pipeline.py
 
-# Test CatVTON
-conda run -n tryon python src/catvton_integration.py
-
-# Run pipeline with CatVTON (slower but SOTA quality)
-# Edit src/pipeline.py config to use 'catvton'
+# Launch web interface
+cd frontend
+conda run -n tryon streamlit run app.py
 ```
 
 ### **Detailed Instructions:**
-See `QUICKSTART.md` for step-by-step guide.
+See `README.md` for step-by-step guide.
 
 ---
 
@@ -509,9 +487,8 @@ You've successfully built a **complete, working virtual try-on system** that:
 - `README.md` - Main project documentation
 - `PROJECT_SUMMARY.md` - This file (complete overview)
 - `QUICKSTART.md` - Quick start guide
-- `TRAINING_GUIDE_HD.md` - Resolution upgrade guide
-- `CATVTON_SETUP.md` - CatVTON integration (optional)
-- `INTEGRATION_GUIDE.md` - Technical integration details
+- `README.md` - Complete project documentation
+- `PROJECT_SUMMARY.md` - This file (project overview)
 - `src/*/README.md` - Module-specific documentation
 
 ---
