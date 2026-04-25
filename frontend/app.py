@@ -164,8 +164,8 @@ def process_image(image_file):
     """Convert uploaded file to numpy array with 512×384 resolution."""
     image = Image.open(image_file)
     image = image.convert('RGB')
-    # Use 512×384 for good quality that fits in memory
-    image = image.resize((512, 384))
+    # Use 192×256 to match the model's expected aspect ratio and resolution
+    image = image.resize((192, 256))
     return np.array(image)
 
 def main():

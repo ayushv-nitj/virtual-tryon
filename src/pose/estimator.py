@@ -33,12 +33,12 @@ class PoseEstimator:
         return kpts
 
     def _draw_skeleton(self, image, keypoints):
-        for (i, j) in self.COCO_CONNECTIONS:
-            if keypoints[i][2] > 0.5 and keypoints[j][2] > 0.5:
-                p1 = (int(keypoints[i][0]), int(keypoints[i][1]))
-                p2 = (int(keypoints[j][0]), int(keypoints[j][1]))
-                cv2.line(image, p1, p2, (0, 255, 0), 2)
+        # Create a black background (matching training data)
+        pose_map = np.zeros_like(image, dtype=np.uint8)
+        
+        # Draw keypoints as white circles (radius 4, matching train.py)
         for kpt in keypoints:
             if kpt[2] > 0.5:
-                cv2.circle(image, (int(kpt[0]), int(kpt[1])), 5, (0,0,255), -1)
-        return image
+                cv2.circle(pose_map, (int(kpt[0]), int(kpt[1])), 4, (255, 255, 255), -1)
+        
+        return pose_map

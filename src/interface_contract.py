@@ -11,8 +11,8 @@ import numpy as np
 # Updated to 512×384 for balance of quality and memory efficiency
 # 4x better than original 256×192, fits in GPU memory
 
-IMAGE_H = 384   # 512×384 resolution
-IMAGE_W = 512   # Good balance of quality/memory
+IMAGE_H = 256   # 256x192 resolution (Portrait)
+IMAGE_W = 192   # Matching trained models
 
 # ── Person 1 (Ishaan) — Pose Estimator ──────────────────────
 # Input:  person_image → np.ndarray (256, 192, 3) RGB
