@@ -41,8 +41,9 @@ import numpy as np
 import cv2
 from pathlib import Path
 
-# ── Target size (must match interface_contract.py) ────────────
-OUT_W, OUT_H = 192, 256
+# ── Target size (512×384 for quality/memory balance) ────────────
+# 4x better than 256×192, fits in GPU memory unlike 1024×768
+OUT_W, OUT_H = 512, 384
 
 # ── VITON-HD class mapping (20 classes → 6) ──────────────────
 # Source: https://github.com/shadow2496/VITON-HD

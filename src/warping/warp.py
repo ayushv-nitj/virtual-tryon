@@ -14,7 +14,6 @@ from src.interface_contract import IMAGE_H, IMAGE_W
 
 NUM_CONTROL_POINTS = 25
 
-
 class FeatureExtractor(nn.Module):
     """Lightweight CNN to extract spatial features from an image."""
 

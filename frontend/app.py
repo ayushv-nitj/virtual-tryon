@@ -139,33 +139,33 @@ if 'processing' not in st.session_state:
 
 @st.cache_resource
 def load_pipeline():
-    """Load the virtual try-on pipeline with your trained models."""
+    """Load the virtual try-on pipeline with trained models."""
     try:
-        # Use your trained models for fast inference
+        # Use your trained models
         config = {
-            'seg_weights': '../weights/segmentation/unet.pth',  # Your trained model
-            'warp_weights': '../weights/warping/gmm_best.pth',  # Your trained model
-            'synth_weights': '../weights/synthesis/generator_best.pth',  # Your trained model
+            'seg_weights': '../weights/segmentation/unet.pth',
+            'warp_weights': '../weights/warping/gmm_best.pth',
+            'synth_weights': '../weights/synthesis/generator_best.pth',
         }
         pipeline = TryOnPipeline(config=config)
-        return pipeline, "✅ All Your Trained Models: Fast inference (~1-2 seconds)"
+        return pipeline, "✅ All modules loaded successfully"
     except Exception as e:
-        # Fallback: Try without some weights
-        st.warning(f"Some models missing: {e}")
+        st.error(f"Error loading pipeline: {e}")
+        # Fallback: Try with available weights
         config = {
             'seg_weights': '../weights/segmentation/unet.pth' if os.path.exists('../weights/segmentation/unet.pth') else None,
             'warp_weights': None,
             'synth_weights': None,
         }
         pipeline = TryOnPipeline(config=config)
-        return pipeline, "⚠️ Using available models only"
+        return pipeline, "⚠️ Some models missing - using stub mode"
 
 def process_image(image_file):
     """Convert uploaded file to numpy array with 512×384 resolution."""
     image = Image.open(image_file)
     image = image.convert('RGB')
-    # Use 512×384 for good quality that fits in memory
-    image = image.resize((512, 384))
+    # Use 192×256 to match the model's expected aspect ratio and resolution
+    image = image.resize((192, 256))
     return np.array(image)
 
 def main():
@@ -185,22 +185,11 @@ def main():
         
         st.markdown("### 📊 Model Status")
         
-        # Check CatVTON availability
-        catvton_available = False
-        try:
-            # Try to import diffusers to check if CatVTON dependencies are installed
-            import diffusers
-            from diffusers import StableDiffusionInpaintPipeline
-            catvton_available = True
-            catvton_status = "✅ CatVTON (Pretrained)"
-        except ImportError:
-            catvton_status = "⚠️ Not Installed"
-        
         weights_status = {
-            "Pose Estimation": "✅ MediaPipe (Yours)",
-            "Segmentation": "✅ Trained 93.57% IoU (Yours)" if os.path.exists('../weights/segmentation/unet.pth') else "❌ Missing",
-            "Warping": "✅ Trained GMM (Yours)" if os.path.exists('../weights/warping/gmm_best.pth') else "❌ Missing", 
-            "Synthesis": "✅ Trained Generator (Yours)" if os.path.exists('../weights/synthesis/generator_best.pth') else "❌ Missing"
+            "Pose Estimation": "✅ MediaPipe",
+            "Segmentation": "✅ Trained U-Net" if os.path.exists('../weights/segmentation/unet.pth') else "❌ Missing",
+            "Warping": "✅ Trained GMM" if os.path.exists('../weights/warping/gmm_best.pth') else "❌ Missing", 
+            "Synthesis": "✅ Trained Generator" if os.path.exists('../weights/synthesis/generator_best.pth') else "❌ Missing"
         }
         
         for module, status in weights_status.items():
